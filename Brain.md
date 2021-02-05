@@ -93,7 +93,7 @@ Here's a KiCAD rendering of the PCB with functional segments framed in different
 | | 7 | E_RELAY | see whats written on the playfield |
 | | 8 | C_RELAY | if you lite all letters you're probably the winner this round |
 | J16 | 1 | BONUS GND | this controls the bonus lites |
-| | 2 | BONUS 1 | its a bit compliated |
+| | 2 | BONUS 1 | its a bit annoying to explain |
 | | 3 | BONUS 2 | but all you need to know |
 | | 4 | BONUS 3 | is that it works :wink: |
 | | 5 | BONUS 4 | ... |
