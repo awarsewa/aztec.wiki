@@ -1,0 +1,1 @@
+The missing control logic of the pinball machine was replaced by a microcontroller. This page explains how the program running on the µC was designed with the help of the original Williams® schematic diagram. 
