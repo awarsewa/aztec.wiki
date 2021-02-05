@@ -24,7 +24,7 @@ Here's a KiCAD rendering of the PCB with functional segments framed in different
 * Input signals (TTL) are converted from binary to hex using encoders
 * 16 inputs are converted into one 4-bit number each using OR gates
 * Push buttons can be used to add credits for playing (not implemented yet)
-* Current input mapping:
+* Current input mapping (see also [:memo: include/conf_aztec.h](https://github.com/awarsewa/aztec/blob/main/include/conf_aztec.h)):
 
 | Terminal | Pin | Signal name | µC PINA | This is what happened |
 |:----:|:----:|:----|:----:|:----|
@@ -64,7 +64,7 @@ Here's a KiCAD rendering of the PCB with functional segments framed in different
 
 ### Output Section
 * 6 shift registers are used to produce the 48 outputs of the board
-* Current output mapping:
+* Current output mapping (see also [:memo: include/conf_aztec.h](https://github.com/awarsewa/aztec/blob/main/include/conf_aztec.h)):
 
 | Terminal | Pin | Signal Name | This is what happens |
 |:----:|:----:|:----|:----|
@@ -84,6 +84,30 @@ Here's a KiCAD rendering of the PCB with functional segments framed in different
 | | 6 | CAN PLAY 3  | playing with 2 of your buddies |
 | | 7 | CAN PLAY 1 / 2 | competing with one of your mates or playing on your own |
 | | 8 | GAME OVER | last ball just went out of your reach, you lose :sob: |
+| J16 | 1 | SETUP RELAY | you got a lot of bonus and are close to getting extraball |
+| | 2 | CHANGE RELAY | stuff on the playfield changes |
+| | 3 | EXTRA BALL RELAY | you got an extrabell :innocent: |
+| | 4 | A_RELAY | the more letters of aztec you lite |
+| | 5 | Z_RELAY | the more points you score on the playfield |
+| | 6 | T_RELAY | for different stuff  |
+| | 7 | E_RELAY | see whats written on the playfield |
+| | 8 | C_RELAY | if you lite all letters you're probably the winner this round |
+| J16 | 1 | BONUS GND | this controls the bonus lites |
+| | 2 | BONUS 1 | its a bit compliated |
+| | 3 | BONUS 2 | but all you need to know |
+| | 4 | BONUS 3 | is that it works :wink: |
+| | 5 | BONUS 4 | ... |
+| | 6 | BONUS 5 | explanation to come |
+| | 7 | DOUBLE BONUS| you activated double bonus :drooling_face: |
+| | 8 | BALL RELEASE| new ball, new luck :four_leaf_clover: |
+| J17 | 1 | NUMBER MATCH GND | reserved for controlling the number match unit's lites|
+| | 2 | NUMBER MATCH 1 | this is not implemented yet |
+| | 3 | NUMBER MATCH 2 | it works just like for the bonus unit lites |
+| | 4 | NUMBER MATCH 3 | ... |
+| | 5 | NUMBER MATCH 4 |  |
+| | 6 | NUMBER MATCH 5  | |
+| | 7 | KNOCKER | makes a nice annoying sound :loud_sound: (not implemented) |
+| | 8 | SHOOTER COIL | propels the ball out of the shooter lane :bullettrain_front: |
 
 ### Adjusts
 * The missing adjustment jacks of the pinball machine are replaced by pin headers on the PCB
