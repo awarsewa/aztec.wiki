@@ -24,7 +24,7 @@ Here's a KiCAD rendering of the PCB with functional segments framed in different
 * Input signals are converted from binary to hex using encoders
 * 16 inputs are converted into one 4-bit number each using OR gates
 * Push buttons can be used to add credits for playing (not implemented yet)
-
+* Current input mapping:
 
 | Terminal | Pin | Signal Name | µC PINA | Comment |
 |:----:|:----:|:----|:----:|:----|
@@ -60,6 +60,7 @@ Here's a KiCAD rendering of the PCB with functional segments framed in different
 | | 6 | SWITCH 5 CT | 0x50 | yay, cash :dollar: |
 | | 7 | SWITCH 10 CT | 0x60 | more cash, more cash :money_with_wings: |
 | | 8 | SWITCH 25 CT | 0x70 | lotsalotsa cash :moneybag: |
+* Terminal J8 maps to PINC0...3 and is used for detecting permanent machine states
 
 ### Output Section
 * 6 shift registers are used to produce the 48 outputs of the board
