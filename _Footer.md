@@ -1,1 +1,1 @@
-[🔝 return to top](#Introduction)
+[🔝 return to top](#Introduction)      [:corn: Home]()      [:corn: Heart]()      [:corn: Musculature]()
