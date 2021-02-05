@@ -26,7 +26,7 @@ Here's a KiCAD rendering of the PCB with functional segments framed in different
 * Push buttons can be used to add credits for playing (not implemented yet)
 * Current input mapping:
 
-| Terminal | Pin | Signal Name | µC PINA | Comment |
+| Terminal | Pin | Signal name | µC PINA | This is what happened |
 |:----:|:----:|:----|:----:|:----|
 | J4 | 1 | L. LANE ROLLOVER | 0x08 | |
 | | 2 | L. TOP TARGET | 0x09 | |
@@ -64,6 +64,27 @@ Here's a KiCAD rendering of the PCB with functional segments framed in different
 
 ### Output Section
 * 6 shift registers are used to produce the 48 outputs of the board
+* Current output mapping:
+
+| Terminal | Pin | Signal Name | This is gonna happen |
+|:----:|:----:|:----|:----|
+| J14 | 1 | NO. 1 2 3 RESET | resets player score |
+| | 2 | RELAY 100 PTS. | gives you 100 pts. |
+| | 3 | RELAY 1000 PTS. | this one 1000 pts. |
+| | 4 | RELAY 10000 PTS. | and this one 10000 :open_mouth: |
+| | 5 | PLAYER STEP UP | next player's turn  |
+| | 6 | PLAYER RESET | first player's turn or reset |
+| | 7 | CREDIT STEP UP | when you insert some cash |
+| | 8 | CREDIT RESET | when you make use of that cash |
+| J15 | 1 | BALL IN PLAY 5 | this is your last ball (in a 5 ball game) |
+| | 2 | BALL IN PLAY 4 | one more to go after this |
+| | 3 | BALL IN PLAY 3 | this is your last ball (in a 3 ball game) |
+| | 4 | BALL IN PLAY 1 / 2 | when low, it's player 1's turn, else player 2's |
+| | 5 | CAN PLAY 4 | you sacrificed lots of cash and can play with 3 pals |
+| | 6 | CAN PLAY 3  | playing with 2 of your buddies |
+| | 7 | CAN PLAY 1 / 2 | competing with one of your mates or playing on your own |
+| | 8 | GAME OVER | last ball just dropped out |
+
 ### Adjusts
 * The missing adjustment jacks of the pinball machine are replaced by pin headers on the PCB
 * Adjustments can be made by setting a jumper at the desired positions (not implemented in code yet)
