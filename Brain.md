@@ -66,7 +66,7 @@ Here's a KiCAD rendering of the PCB with functional segments framed in different
 * 6 shift registers are used to produce the 48 outputs of the board
 * Current output mapping:
 
-| Terminal | Pin | Signal Name | This is gonna happen |
+| Terminal | Pin | Signal Name | This is what happens |
 |:----:|:----:|:----|:----|
 | J14 | 1 | NO. 1 2 3 RESET | resets player score |
 | | 2 | RELAY 100 PTS. | gives you 100 pts. |
