@@ -83,7 +83,7 @@ Here's a KiCAD rendering of the PCB with functional segments framed in different
 | | 5 | CAN PLAY 4 | you sacrificed lots of cash and can play with 3 pals |
 | | 6 | CAN PLAY 3  | playing with 2 of your buddies |
 | | 7 | CAN PLAY 1 / 2 | competing with one of your mates or playing on your own |
-| | 8 | GAME OVER | last ball just dropped out |
+| | 8 | GAME OVER | last ball just dropped out, you lose :sob: |
 
 ### Adjusts
 * The missing adjustment jacks of the pinball machine are replaced by pin headers on the PCB
