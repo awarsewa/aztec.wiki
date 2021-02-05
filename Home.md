@@ -12,5 +12,3 @@ Check out Aztec on the [Internet Pinball Machine Database](https://www.ipdb.org/
 * No. match unit
 * All relays in the inside cabinet
 * A few adjustment switches
-
-As you can see this is a lot and it would not have been cheap nor easy to obtain replacements for the original parts. to be continued...
