@@ -4,6 +4,6 @@
 * [Anatomy](https://github.com/awarsewa/aztec/wiki/Brain#Anatomy)
 * [Physiology](https://github.com/awarsewa/aztec/wiki/Brain#Physiology)
 
-:corn: heart
+:corn: Heart
 
-:corn: musculature
+:corn: Musculature
