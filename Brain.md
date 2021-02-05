@@ -28,6 +28,6 @@ Here's a KiCAD rendering of the PCB with functional segments framed in different
 ### Adjusts
 * The missing adjustment jacks of the pinball machine are replaced by pin headers on the PCB
 * Adjustments can be made by setting a jumper at the desired positions (not implemented in code yet)
-* Adjust are read using parallel-in serial-out shift registers
+* Adjusts are read using parallel-in serial-out shift registers
 
 ## Physiology
