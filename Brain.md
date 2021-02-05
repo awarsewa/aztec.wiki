@@ -32,7 +32,7 @@ Here's a KiCAD rendering of the PCB with functional segments framed in different
 | | 2 | L. TOP TARGET | 0x09 | |
 | | 3 | L. TOP ROLL OVER | 0x0A | |
 | | 4 | L. & R. TOP ROLL OVER BUTTON | 0x0B | hitting left or right button has the same effect |
-| | 5 | CENTER TOP ROLL OVER | 0x0C |  |
+| | 5 | CENTER TOP ROLL OVER | 0x0C |  this lites A target.. just in case you wondered |
 | | 6 | CENTER TOP ROLL OVER BUTTON | 0x0D |  |
 | | 7 | R. TOP ROLL OVER | 0x0E | |
 | | 8 | R. JET BUMPER | 0x0F | |
