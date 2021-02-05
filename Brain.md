@@ -11,7 +11,7 @@ Here's a KiCAD rendering of the PCB with functional segments framed in different
 ### Power Supply / ISP / Reset
 * The board runs on +5V, is secured by a 500mA fuse, has a standard 10-pin ISP header and some status LEDs
 * An optocoupler can be used for zero-crossing detection of the 24 VAC power line (it isn't yet)
-
+### Input Section
 * Debounce filters are connected to all 40 inputs
 * Input signals are converted from binary to hex using encoders
 * Two 4-bit segments are concatenated to form one byte using OR-gates
