@@ -9,7 +9,8 @@ Here's a KiCAD rendering of the PCB with functional segments framed in different
 * Its an Atmel® ATmega644PA 8-bit microcontroller. Nothing fancy. Just about enough for this project. 
 * See the [datasheet](https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega164A_PA-324A_PA-644A_PA-1284_P_Data-Sheet-40002070B.pdf) for details.
 ### Power Supply / ISP / Reset
-* The board runs on +5V, is secured by a 500mA fuse, has a standard 10-pin ISP header and some status LEDs.
+* The board runs on +5V, is secured by a 500mA fuse, has a standard 10-pin ISP header and some status LEDs
+* An optocoupler is used for zero-crossing detection of the power line (this can be used for switching relays off at the right time)
 ### Input Section
 * Debounce filters are connected to all 40 inputs
 * Input signals are converted from binary to hex using encoders
