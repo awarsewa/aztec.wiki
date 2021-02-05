@@ -21,7 +21,7 @@ Here's a KiCAD rendering of the PCB with functional segments framed in different
 * An optocoupler can be used for zero-crossing detection of the 24 VAC power line (it isn't yet)
 ### Input Section
 * Debounce filters are connected to all 40 inputs
-* Input signals are converted from binary to hex using encoders
+* Input signals (TTL) are converted from binary to hex using encoders
 * 16 inputs are converted into one 4-bit number each using OR gates
 * Push buttons can be used to add credits for playing (not implemented yet)
 * Current input mapping:
