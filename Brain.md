@@ -22,8 +22,45 @@ Here's a KiCAD rendering of the PCB with functional segments framed in different
 ### Input Section
 * Debounce filters are connected to all 40 inputs
 * Input signals are converted from binary to hex using encoders
-* Two 4-bit segments are concatenated to form one byte using OR-gates
+* 16 inputs are converted into one 4-bit number each using OR gates
 * Push buttons can be used to add credits for playing (not implemented yet)
+
+
+| Terminal | Pin | Signal Name | µC PINA | Comment |
+|:----:|:----:|:----|:----:|:----|
+| J4 | 1 | L. LANE ROLLOVER | 0x08 | |
+| | 2 | L. TOP TARGET | 0x09 | |
+| | 3 | L. TOP ROLL OVER | 0x0A | |
+| | 4 | L. & R. TOP ROLL OVER BUTTON | 0x0B | hitting left or right button has the same effect |
+| | 5 | CENTER TOP ROLL OVER | 0x0C |  |
+| | 6 | CENTER TOP ROLL OVER BUTTON | 0x0D |  |
+| | 7 | R. TOP ROLL OVER | 0x0E | |
+| | 8 | R. JET BUMPER | 0x0F | |
+| J5 | 1 | L. BOT. ROLL OVER (INSIDE) | 0x00 | ball is on the lane to left flipper |
+| | 2 | L. BOT. ROLL OVER (OUTSIDE) | 0x01 | ball is out :unamused: |
+| | 3 | E TARGET | 0x02 | |
+| | 4 | Z TARGET | 0x03 | |
+| | 5 | SPINNER | 0x04 | wheee :smile: |
+| | 6 | L. JET BUMPER | 0x05 | |
+| | 7 | CENTER TARGET | 0x06 | |
+| | 8 | CENTER JET BUMPER | 0x07 | |
+| J6 | 1 | OUTHOLE SWITCH | 0x80 | you just lost the ball :angry: |
+| | 2 | TILT SWITCH FIELD | 0x90 | chill man, chill :cursing_face: |
+| | 3 | R. BOT. ROLL OVER (INSIDE) | 0xA0 | ball is on the lane to right flipper |
+| | 4 | R. BOT. ROLL OVER (OUTSIDE) | 0xB0 | it has gone out on the right :weary: |
+| | 5 | C_TARGET | 0xC0 | |
+| | 6 | T_TARGET | 0xD0 | |
+| | 7 | SHOOTER SWITCH | 0xE0 | |
+| | 8 | CREDIT BUTTON | 0xF0 | lets play :partying_face: |
+| J7 | 1 | N.C.| 0x00 | |
+| | 2 | NUMBER MATCH S. U. | 0x10 | you earned 10 points :upside_down_face: and this triggers change relay |
+| | 3 | HIGHSCORE / EXTRABALL | 0x20 | when you played really well and earned an extraball :star_struck: |
+| | 4 | TILT SWITCH CASE | 0x30 | don't rage :rage: it's just a game |
+| | 5 | N.C.  | 0x40 |  |
+| | 6 | SWITCH 5 CT | 0x50 | yay, cash :dollar: |
+| | 7 | SWITCH 10 CT | 0x60 | more cash, more cash :money_with_wings: |
+| | 8 | SWITCH 25 CT | 0x70 | lotsalotsa cash :moneybag: |
+
 ### Output Section
 * 6 shift registers are used to produce the 48 outputs of the board
 ### Adjusts
