@@ -115,4 +115,11 @@ Here's a KiCAD rendering of the PCB with functional segments framed in different
 * Adjusts are read using parallel-in serial-out shift register
 
 ## Physiology
+In order to replace the missing functionality, the first idea was to connect the playfield and backbox switches that weren't wired to anything anymore to 5 V on the one side and to the input section of the PCB on the other. This way, the µC gets to know what's happening. To control playfield and backbox, it needs to drive both lites and relay coils. Since those run on 6 VAC and 24 VAC, respectively, they cannot be directly interfaced with the I/O board. I developed another small PCB for this purpose accomdating a relay that can be controlled using TTL signals (see [Musculature]() for details). 
+
+With these preparations completed, a program that emulates aztec's missing electromechanical logic had to be written next.
+The most straightforward way would have been to use a bunch of `if ... else` clauses to process each event. However, this would have turned into a huge mess. When you hit a target on the playfield, the number of points you get depends a lot on what has already been activated. When the ball goes out, a complex timed sequence of operations needs to be executed. Your bonus needs to be accounted, it needs to be determined whether its the next player's turn, your turn again or game over and many things more. The way they did it without solid state logic is impressive. And quite beautiful. Why not just copy that?
+
+Luckily, the original schematic diagram in combination with the instruction manual contain all the information we need to create a software clone of the missing logic. The basic idea was to create a datatype for each component type in the schematic. For each component, its connections to other components need to be known and some state information needs to be saved. When one of the virtual switches changes state (e. g. when a target is hit), we can simply trace its connections to see what happens. If we do it right, the emulated logic will behave exactly the same as the original one and there is no need for a lot of nested `if ... else` clauses. So how many different components are there? 
+
 <img src="https://github.com/awarsewa/aztec/blob/main/docs/images/schematic_symbols.png">
