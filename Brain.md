@@ -185,11 +185,13 @@ typedef struct {
 ```
 
 ### Relays 
-
+Let's take a look at relays next. The following is the description of the "Z" relay taken straight out of the [Aztec instruction manual](https://www.ipdb.org/files/119/Williams_1976_Aztec_Instruction_Manual.pdf). 
 <p align="center">
 <img src="https://github.com/awarsewa/aztec/blob/main/docs/images/z_relay.png">
 </p>
+As you can see, in a fully functional version of Aztec, the "Z" relay is activated when you hit the "Z" target. It features six switches (A..F). The upper two (E and F) are make-break (M & B), switch C is a break switch (Normally Closed, N. C.) and the others are make switches (Normally Open, N. O.). On the right hand side next to the switches, the colors of the wires soldered to the switch terminals are listed. In the next column, the location of the switch on the schematic diagram is indicated (like in a hiking map). Finally, a short description of the switch's connections and/or functions is given, respectively. 
 
+In our case the target is still there, but the relay is gone. This is the data type I came up with to emulate the relay behavior. It closely resembles that of the switches:
 ```C
 typedef struct {
     uint8_t  info;
@@ -198,6 +200,38 @@ typedef struct {
     struct mb* switches[6];
 } relay;
 ```
+The `info` byte is exactly the same as above. It's just that PWR and STAT yield more or less the same information in case of a relay. The game over relay is an exception, because it can be "powered" but still off, since its connection to the upper power line (see schematic diagram) can be interrupted.
+
+```C
+struct mb2 sw_targetZ = { SWITCH_TYPE_MAKE | SWITCH_STATE_OPEN | SWITCH_POWERED, 2, 1, { toSwitchPtr(&relay_Z), toSwitchPtr(&relay_1000Pt) } };
+struct mb1 sw_relayZA = { SWITCH_TYPE_MAKE | SWITCH_STATE_OPEN | SWITCH_POWERED, 1, 1, { toSwitchPtr(&relay_Z) } };
+struct mb3 sw_relayZB = { SWITCH_TYPE_MAKE | SWITCH_STATE_OPEN | SWITCH_NOT_POWERED, 3, 0,
+                        { toSwitchPtr(&relay_dummy), toSwitchPtr(&relay_dummy), toSwitchPtr(&sw_relayEB) } };
+struct mb2 sw_relayZC = { SWITCH_TYPE_MAKE | SWITCH_STATE_OPEN | SWITCH_NOT_POWERED, 2, 0,
+                        { toSwitchPtr(&sw_relayCenterTargetB), toSwitchPtr(&sw_relayShooterC) } };
+struct mb1 sw_relayZD = { SWITCH_TYPE_BREAK | SWITCH_STATE_CLOSED | SWITCH_NOT_POWERED, 1, 0, { toSwitchPtr(&sw_relayTD) } };
+struct mb2 sw_relayZF = { SWITCH_TYPE_BREAK | SWITCH_STATE_CLOSED | SWITCH_NOT_POWERED, 2, 0,
+    { toSwitchPtr(&sw_relayShooterF), toSwitchPtr(&relay_dummy) } };
+struct mb2 sw_relayZF2 = { SWITCH_TYPE_MAKE | SWITCH_STATE_OPEN | SWITCH_POWERED, 2, 1,
+    { toSwitchPtr(&sw_relayShooterF), toSwitchPtr(&sw_leftLaneRollOver2) } };
+
+relay relay_Z = {
+    RELAY_TYPE_REAL_COIL | RELAY_STATE_OFF | (6 << RELAY_INDEX_SWITCHES),
+    (2 << RELAY_INDEX_REGISTER) | (Z_RELAY << RELAY_INDEX_PIN),
+    0 + RELAY_OFF_ON_TILT + RELAY_OFF_ON_GAME_OVER,
+    {
+        toSwitchPtr(&sw_relayZA),
+        toSwitchPtr(&sw_relayZB),
+        toSwitchPtr(&sw_relayZC),
+        toSwitchPtr(&sw_relayZD),
+        toSwitchPtr(&sw_relayZF),
+        toSwitchPtr(&sw_relayZF2)
+    }
+};
+```
+
+
+
 ### Event Processing
 
 ### Functional Units
