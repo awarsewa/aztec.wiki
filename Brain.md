@@ -122,7 +122,9 @@ The most straightforward way would have been to use a bunch of `if ... else` cla
 
 Luckily, the original schematic diagram in combination with the instruction manual contain all the information we need to write a software clone of the missing logic. The basic idea was to create a datatype for each component type in the schematic. For each component, its connections to other components need to be known and some state information needs to be saved. When one of the virtual switches changes state (e. g. it closes if a target is hit), we can simply trace its connections to see what happens. If we do it right, the emulated logic will behave exactly the same as the original one and there is no need for a lot of nested `if ... else` clauses. So how many different components are there? 
 
+<p align="center">
 <img src="https://github.com/awarsewa/aztec/blob/main/docs/images/schematic_symbols.png">
+</p>
 
 If we ignore the [score motor]() for now, we can discern switches, (relay) coils and functional units (e. g. the ball count unit). Let's begin with switches. They come in three different types: make, break and make-break (from left to right). In the schematic diagram, the default or initial state of make-break switches is shown. The name next to a switch tells you whether it is controlled by a relay or not. Encircled switches are operated by the score motor's cams and can be of any of the three types. I decided to create a single datatype for switches that encompasses all subtypes:
 ```C
