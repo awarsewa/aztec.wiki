@@ -178,8 +178,9 @@ The variable `holdCount` tells us how many connections to the power line the swi
 
 ### Trigger switches
 
-
 ### Relays 
+
+### Event Processing
 
 ### Score Motor
 
