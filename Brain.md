@@ -185,6 +185,11 @@ typedef struct {
 ```
 
 ### Relays 
+
+<p align="center">
+<img src="https://github.com/awarsewa/aztec/blob/main/docs/images/z_relay.png">
+</p>
+
 ```C
 typedef struct {
     uint8_t  info;
