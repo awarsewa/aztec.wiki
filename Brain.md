@@ -200,7 +200,7 @@ typedef struct {
     struct mb* switches[6];
 } relay;
 ```
-The `info` byte is exactly the same as above. It's just that PWR and STAT yield more or less the same information in case of a relay. The game over relay is an exception, because it can be "powered" but still off, since its connection to the upper power line (see schematic diagram) can be interrupted.
+The `info` byte is exactly the same as above. It's just that **PWR** and **STAT** yield more or less the same information in case of a relay. The game over relay is an exception, because it can be "powered" but still off, since its connection to the upper power line (see schematic diagram) can be interrupted.
 
 ```C
 struct mb2 sw_targetZ = { SWITCH_TYPE_MAKE | SWITCH_STATE_OPEN | SWITCH_POWERED, 2, 1, 
