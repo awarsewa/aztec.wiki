@@ -177,9 +177,22 @@ The `info2` byte can be queried to know about the number of connections of a swi
 The variable `holdCount` tells us how many connections to the power line the switch currently has. If `holdCount` is zero, the switch is not powered (PWR = 0). A switch's connections are stored as pointers in the `connected` array. The maximum number of connections we need to be able to provide is nine for aztec. To save memory, extra data types `mb1..8` with different length of the `connected` pointer array are also available.
 
 ### Trigger switches
+```C
+typedef struct {
+    uint8_t info;
+    void (*triggerFunc)(uint8_t);
+} trigger;
+```
 
 ### Relays 
-
+```C
+typedef struct {
+    uint8_t  info;
+    uint8_t  info2;
+    uint8_t holdCount;
+    struct mb* switches[6];
+} relay;
+```
 ### Event Processing
 
 ### Score Motor
