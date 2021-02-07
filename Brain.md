@@ -143,6 +143,12 @@ The `mb` stands for _make-break_.
 | Bit | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | | - | - | PWR | STAT | TYPE3 | TYPE2 | TYPE1 | TYPE0 |
+* Bits 7..6 - Res: Reserved Bits
+* Bit 4 - PWR: Powered
+   Set if the switch currently sources power from the bottom power line (yellow).
+* Bit 5 - STAT: Status
+   When this bit is set, the switch is closed for make/break switches and in its alternate state for make-break switches. when cleared, the switch is open (make/break) or in its default state (make-break).
+* Bits 4..0 - TYPE3, TYPE2, TYPE1, TYPE0: Switch type
 
 | Bit | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
