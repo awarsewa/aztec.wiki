@@ -157,11 +157,11 @@ The `mb` stands for _make-break_. The `info` byte is like a µC register that co
 |0|0|1|1| Make-break switch |
 |0|1|0|0| An interfaced relay/coil |
 |0|1|0|1| Emulated relay |
-|0|1|1|0| Trigger switch |
+|0|1|1|0| Trigger |
 * **Bits 4..0 - TYPE3, TYPE2, TYPE1, TYPE0: Switch type**
    * The first four types are used for switches, the latter three are not.
    * The `info` byte acts as a header. It also appears in other data types (e. g. relays) and is used to discern between component types when going through the connections of a switch or relay (those are switch struct pointers that can be cast). It's a kind of pseudo object-oriented realization.
-   * Thus, types 4 and 5 are used for relays and type 6 is used for trigger switches (see below) that call a user-defined function when closed.  
+   * Thus, types 4 and 5 are used for relays and type 6 is used for triggers (see below) that call/trigger a user-defined function when activated.  
 
 The `info2` byte can be queried to know about the number of connections of a switch (maximum is nine):
 
@@ -176,7 +176,7 @@ The `info2` byte can be queried to know about the number of connections of a swi
 
 The variable `holdCount` tells us how many connections to the power line the switch currently has. If `holdCount` is zero, the switch is not powered (PWR = 0). A switch's connections are stored as pointers in the `connected` array. The maximum number of connections we need to be able to provide is nine for aztec. To save memory, extra data types `mb1..8` with different length of the `connected` pointer array are also available.
 
-### Trigger switches
+### Triggers
 ```C
 typedef struct {
     uint8_t info;
