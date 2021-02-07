@@ -140,6 +140,15 @@ struct mb {
 ```
 The `mb` stands for _make-break_.
 
+| Bit | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| | - | - | PWR | STAT | TYPE3 | TYPE2 | TYPE1 | TYPE0 |
+
+| Bit | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| | ALT3 | ALT2 | ALT1 | ALT0 | CON3 | CON2 | CON1 | CON0 |
+
+
 ### Relays 
 
 ### Score Motor
