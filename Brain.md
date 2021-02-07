@@ -129,7 +129,7 @@ Luckily, the original schematic diagram in combination with the instruction manu
 If we ignore the [score motor]() for now, we can discern switches, (relay) coils and functional units (e. g. the ball count unit). Let's begin with switches. 
 
 ### Switches
-Switches come in three different types: make, break and make-break (from left to right). In the schematic diagram, the default or initial state of make-break switches is shown. The name next to a switch tells you whether it is controlled by a relay, unit or something else (e. g. the ball in case of a playfield target). Encircled switches are operated by the score motor's cams and can be of any of the three types. I decided to create a single datatype for switches that encompasses all subtypes:
+Switches come in three different types: make, break and make-break (from left to right). In the schematic diagram, the default or initial state of make-break switches is shown. The name next to a switch tells you whether it is controlled by a relay, unit or something else (e. g. the ball in case of a playfield target). Encircled switches are operated by the score motor's cams and can be of any of the three types. I decided to create a single datatype for switches that encompasses all subtypes (see [:memo: include/relay.h](https://github.com/awarsewa/aztec/blob/main/include/relay.h)):
 ```C
 struct mb {
     uint8_t info;
