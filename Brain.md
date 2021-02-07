@@ -147,13 +147,28 @@ The `mb` stands for _make-break_.
 * Bit 4 - PWR: Powered
    * Set if the switch currently sources power from the bottom power line (yellow).
 * Bit 5 - STAT: Status
-   * When this bit is set, the switch is closed for make/break switches and in its alternate state for make-break switches. when cleared, the switch is open (make/break) or in its default state (make-break).
+   * When this bit is set, the switch is closed for make/break switches and in its alternate state for make-break switches. When cleared, the switch is open (make/break) or in its default/inital state (make-break).
+
+|TYPE3|TYPE2|TYPE1|TYPE0|Switch Type|
+|:---:|:---:|:---:|:---:|:---|
+|0|0|0|0| None (unused) |
+|0|0|0|1| Break switch |
+|0|0|1|0| Make switch |
+|0|0|1|1| Make-break switch |
+|0|1|0|0| An interfaced relay/coil |
+|0|1|0|1| A simulated relay |
 * Bits 4..0 - TYPE3, TYPE2, TYPE1, TYPE0: Switch type
+   * The last two are used in conjunction with the relay data type (see below).
+
 
 | Bit | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | | ALT3 | ALT2 | ALT1 | ALT0 | CON3 | CON2 | CON1 | CON0 |
 
+* Bits 7..4 - ALT3, ALT2, ALT1, ALT0: #Alternate connections
+   * The number of connections a make-break switch makes in its alternate state. Not used for make or break switches.
+* Bits 3..0 - CON3, CON2, CON1, CON0: #Connections
+   * The number of connections the switch has with other components. For make-break switches, this is the number of connections in the default/inital state
 
 ### Relays 
 
