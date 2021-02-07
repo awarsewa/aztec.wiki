@@ -171,7 +171,7 @@ The `info2` byte can be queried to know about the number of connections of a swi
 * **Bits 3..0 - CON3, CON2, CON1, CON0: #Connections**
    * The number of connections the switch has with other components. For make-break switches, this is the number of connections in the default/inital state
 
-The variable `holdCount` tells us how many connections to the power line the switch currently has. If `holdCount` is zero, the switch is not powered (PWR = 0). A switch's connections are stored as pointers in the `connections` array. The maximum number of connections we need to be able to provide is nine for aztec. To save memory, extra data types `mb1..8` with different length of the `connections` pointer array are also available.
+The variable `holdCount` tells us how many connections to the power line the switch currently has. If `holdCount` is zero, the switch is not powered (PWR = 0). A switch's connections are stored as pointers in the `connected` array. The maximum number of connections we need to be able to provide is nine for aztec. To save memory, extra data types `mb1..8` with different length of the `connected` pointer array are also available.
 
 ### Relays 
 
