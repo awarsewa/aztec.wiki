@@ -138,7 +138,7 @@ struct mb {
     struct mb* connected[9];
 };
 ```
-The `mb` stands for _make-break_.
+The `mb` stands for _make-break_. The `info` byte is like a µC register that contains the follwing information:
 
 | Bit | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -160,6 +160,7 @@ The `mb` stands for _make-break_.
 * **Bits 4..0 - TYPE3, TYPE2, TYPE1, TYPE0: Switch type**
    * The last two are used in conjunction with the relay data type (see below).
 
+The `info2` byte can be queried to know about the number of connections of a switch (maximum is nine):
 
 | Bit | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -169,6 +170,8 @@ The `mb` stands for _make-break_.
    * The number of connections a make-break switch makes in its alternate state. Not used for make or break switches.
 * **Bits 3..0 - CON3, CON2, CON1, CON0: #Connections**
    * The number of connections the switch has with other components. For make-break switches, this is the number of connections in the default/inital state
+
+The variable `holdCount` tells us how many connections to the power line the switch currently has. If `holdCount` is zero, the switch is not powered (PWR = 0). 
 
 ### Relays 
 
