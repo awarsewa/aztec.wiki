@@ -203,17 +203,20 @@ typedef struct {
 The `info` byte is exactly the same as above. It's just that PWR and STAT yield more or less the same information in case of a relay. The game over relay is an exception, because it can be "powered" but still off, since its connection to the upper power line (see schematic diagram) can be interrupted.
 
 ```C
-struct mb2 sw_targetZ = { SWITCH_TYPE_MAKE | SWITCH_STATE_OPEN | SWITCH_POWERED, 2, 1, { toSwitchPtr(&relay_Z), toSwitchPtr(&relay_1000Pt) } };
-struct mb1 sw_relayZA = { SWITCH_TYPE_MAKE | SWITCH_STATE_OPEN | SWITCH_POWERED, 1, 1, { toSwitchPtr(&relay_Z) } };
+struct mb2 sw_targetZ = { SWITCH_TYPE_MAKE | SWITCH_STATE_OPEN | SWITCH_POWERED, 2, 1, 
+                        { toSwitchPtr(&relay_Z), toSwitchPtr(&relay_1000Pt) } };
+struct mb1 sw_relayZA = { SWITCH_TYPE_MAKE | SWITCH_STATE_OPEN | SWITCH_POWERED, 1, 1, 
+                        { toSwitchPtr(&relay_Z) } };
 struct mb3 sw_relayZB = { SWITCH_TYPE_MAKE | SWITCH_STATE_OPEN | SWITCH_NOT_POWERED, 3, 0,
                         { toSwitchPtr(&relay_dummy), toSwitchPtr(&relay_dummy), toSwitchPtr(&sw_relayEB) } };
 struct mb2 sw_relayZC = { SWITCH_TYPE_MAKE | SWITCH_STATE_OPEN | SWITCH_NOT_POWERED, 2, 0,
                         { toSwitchPtr(&sw_relayCenterTargetB), toSwitchPtr(&sw_relayShooterC) } };
-struct mb1 sw_relayZD = { SWITCH_TYPE_BREAK | SWITCH_STATE_CLOSED | SWITCH_NOT_POWERED, 1, 0, { toSwitchPtr(&sw_relayTD) } };
+struct mb1 sw_relayZD = { SWITCH_TYPE_BREAK | SWITCH_STATE_CLOSED | SWITCH_NOT_POWERED, 1, 0, 
+                        { toSwitchPtr(&sw_relayTD) } };
 struct mb2 sw_relayZF = { SWITCH_TYPE_BREAK | SWITCH_STATE_CLOSED | SWITCH_NOT_POWERED, 2, 0,
-    { toSwitchPtr(&sw_relayShooterF), toSwitchPtr(&relay_dummy) } };
+                        { toSwitchPtr(&sw_relayShooterF), toSwitchPtr(&relay_dummy) } };
 struct mb2 sw_relayZF2 = { SWITCH_TYPE_MAKE | SWITCH_STATE_OPEN | SWITCH_POWERED, 2, 1,
-    { toSwitchPtr(&sw_relayShooterF), toSwitchPtr(&sw_leftLaneRollOver2) } };
+                         { toSwitchPtr(&sw_relayShooterF), toSwitchPtr(&sw_leftLaneRollOver2) } };
 
 relay relay_Z = {
     RELAY_TYPE_REAL_COIL | RELAY_STATE_OFF | (6 << RELAY_INDEX_SWITCHES),
