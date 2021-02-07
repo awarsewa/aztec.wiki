@@ -124,4 +124,5 @@ Luckily, the original schematic diagram in combination with the instruction manu
 
 <img src="https://github.com/awarsewa/aztec/blob/main/docs/images/schematic_symbols.png">
 
-If we ignore the [score motor]() for now, we can discern switches, relay coils, adjustment jacks and functional units (e. g. the ball count unit). Let's begin with the switches. Switches come in four different types. From left to right: make, break, make-break and switches operated by the score motor's cams (encircled). 
+If we ignore the [score motor]() for now, we can discern switches, relay coils, adjustment jacks and functional units (e. g. the ball count unit). Let's begin with the switches. Switches come in three different types. From left to right: make, break and make-break. For the latter, the schematic diagram shows the default or initial state. Encircled switches are operated by the score motor's cams and can be of any of the three types. I decided to create a single datatype for switches that encompasses the three subtypes.
+ 
