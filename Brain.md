@@ -177,14 +177,6 @@ The `info2` byte can be queried to know about the number of connections of a swi
 
 The variable `holdCount` tells us how many connections to the power line the switch currently has. If `holdCount` is zero, the switch is not powered (PWR = 0). A switch's connections are stored as pointers in the `connected` array. The maximum number of connections we need to be able to provide is nine for aztec. To save memory, extra data types `mb1..8` with different length of the `connected` pointer array are also available.
 
-### Triggers
-```C
-typedef struct {
-    uint8_t info;
-    void (*triggerFunc)(uint8_t);
-} trigger;
-```
-
 ### Relays 
 Let's take a look at relays next. The following is the description of the "Z" relay taken straight out of the [Aztec instruction manual](https://www.ipdb.org/files/119/Williams_1976_Aztec_Instruction_Manual.pdf). 
 <p align="center">
@@ -268,9 +260,19 @@ relay relay_Z = {
 ```
 The "Z" relay is an emulated relay, but it needs to control a number of lites on the playfield. Thus, it is a relay of type 4 - a relay with an output. In [:memo: include/relay.h](https://github.com/awarsewa/aztec/blob/main/include/relay.h), a few makros (e. g. RELAY_TYPE_REAL_COIL = 4) are defined to enhance readability. The output that will be set on activation of the relay is PIN5 on J16 (see the [Output Section](https://github.com/awarsewa/aztec/wiki/Brain#Output-Section)). The "Z"-relay is off on game over or tilt and its initial hold count is zero. It has six switches, which are defined directly above the relay definition. Note that the functionality of the E-switch is taken over by an actual relay, which is controlled by the output on J16. However, the functionality of the F-switch had to be realized by two separate switches, such that the emulated "Z"-relay still comes with six switches. Also note that `relay_dummy` is used as a placeholder whenever the switch connects to something in the schematic that has not yet been implemented but may well be implemented in the future (like the number match unit).
 
+### Triggers
+Triggers are used in conjunction with the score motor or units like the player unit and the ball count unit. When activated, they call a function defined for the associated unit (e.g. `playerUnitStepUpTriggerFunc()` or `playerUnitResetTriggerFunc()`). This is helpful, since the functionality of such a unit cannot be emulated using switches alone. To learn more about units, see [Units](https://github.com/awarsewa/aztec/wiki/Brain#Units) below. A trigger is defined as follows:
+```C
+typedef struct {
+    uint8_t info;
+    void (*triggerFunc)(uint8_t);
+} trigger;
+```
+The `info` byte is identical to the one for switches (its **PWR** information is not used though). A trigger doesn't need a hold count since it's always on a relay bank, so it's activated/deactivated along with the relay (see the definition of relays above). 
+
 ### Event Processing
 
-### Functional Units
+### Units
 
 ### Score Motor
 
