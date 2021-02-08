@@ -235,7 +235,7 @@ A relay's `holdCount` is also slightly differnt:
 * **Bits 5..0: CNT5, CNT4, CNT3, CNT2, CNT1, CNT0: Hold Count**
    * Same as `holdCount` for switches above
 
-Since, according to the instruction manual, a relay has max. six relays on one bank, the `switches` array is limited to six switches. It can contain pointers to any type of switch, including triggers. This is the definition of the "Z"-relay from [:memo: src/Atzec_relays.c](https://github.com/awarsewa/aztec/blob/main/src/AZTEC_relays.c):
+Since, according to the instruction manual, a relay has max. six relays on one bank, the `switches` array is limited to six switches. It can contain pointers to switches or triggers (also to other relays, but this is never done). This is the definition of the "Z"-relay from [:memo: src/Atzec_relays.c](https://github.com/awarsewa/aztec/blob/main/src/AZTEC_relays.c):
 ```C
 struct mb2 sw_targetZ = { SWITCH_TYPE_MAKE | SWITCH_STATE_OPEN | SWITCH_POWERED, 2, 1, 
                         { toSwitchPtr(&relay_Z), toSwitchPtr(&relay_1000Pt) } };
@@ -266,7 +266,7 @@ relay relay_Z = {
     }
 };
 ```
-The "Z" relay is an emulated relay, but it needs to control a number of lites on the playfield. Thus, it is a relay of type 4 - a relay with an output. In [:memo: include/relay.h](https://github.com/awarsewa/aztec/blob/main/include/relay.h), a few makros (e. g. RELAY_TYPE_REAL_COIL = 4) are defined to enhance readability. The output that will be set on activation of the relay is PIN5 on J16 (see the [Output Section](https://github.com/awarsewa/aztec/wiki/Brain#Output-Section)). It controls some of the playfield lites. The "Z"-relay is off on game over or tilt and its initial hold count is zero. It has six switches, which are defined directly above the relay definition. Note that the functionality of the E-switch is taken over by an actual relay, which is controlled by the output on J16. However, the functionality of the F-switch had to be realized by two separate switches, such that the emulated "Z"-relay still comes with six switches. Also note that `relay_dummy` is used as a placeholder whenever the switch connects to something in the schematic that has not yet been implemented but may well be implemented in the future (like the number match unit).
+The "Z" relay is an emulated relay, but it needs to control a number of lites on the playfield. Thus, it is a relay of type 4 - a relay with an output. In [:memo: include/relay.h](https://github.com/awarsewa/aztec/blob/main/include/relay.h), a few makros (e. g. RELAY_TYPE_REAL_COIL = 4) are defined to enhance readability. The output that will be set on activation of the relay is PIN5 on J16 (see the [Output Section](https://github.com/awarsewa/aztec/wiki/Brain#Output-Section)). The "Z"-relay is off on game over or tilt and its initial hold count is zero. It has six switches, which are defined directly above the relay definition. Note that the functionality of the E-switch is taken over by an actual relay, which is controlled by the output on J16. However, the functionality of the F-switch had to be realized by two separate switches, such that the emulated "Z"-relay still comes with six switches. Also note that `relay_dummy` is used as a placeholder whenever the switch connects to something in the schematic that has not yet been implemented but may well be implemented in the future (like the number match unit).
 
 ### Event Processing
 
