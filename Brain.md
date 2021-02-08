@@ -92,7 +92,7 @@ Here's a KiCAD rendering of the PCB with functional segments framed in different
 | | 6 | T_RELAY | for different stuff  |
 | | 7 | E_RELAY | see whats written on the playfield |
 | | 8 | C_RELAY | if you lite all letters you're probably the winner this round |
-| J16 | 1 | BONUS GND | this controls the bonus lites |
+| J17 | 1 | BONUS GND | this controls the bonus lites |
 | | 2 | BONUS 1 | its a bit annoying to explain |
 | | 3 | BONUS 2 | but all you need to know |
 | | 4 | BONUS 3 | is that it works :wink: |
@@ -100,7 +100,7 @@ Here's a KiCAD rendering of the PCB with functional segments framed in different
 | | 6 | BONUS 5 | explanation to come |
 | | 7 | DOUBLE BONUS| you activated double bonus :drooling_face: |
 | | 8 | BALL RELEASE| new ball, new luck :four_leaf_clover: |
-| J17 | 1 | NUMBER MATCH GND | reserved for controlling the number match unit's lites|
+| J18 | 1 | NUMBER MATCH GND | reserved for controlling the number match unit's lites|
 | | 2 | NUMBER MATCH 1 | this is not implemented yet |
 | | 3 | NUMBER MATCH 2 | it works just like for the bonus unit lites |
 | | 4 | NUMBER MATCH 3 | ... |
@@ -108,6 +108,7 @@ Here's a KiCAD rendering of the PCB with functional segments framed in different
 | | 6 | NUMBER MATCH 5  | |
 | | 7 | KNOCKER | makes a nice annoying sound :loud_sound: (not implemented) |
 | | 8 | SHOOTER COIL | propels the ball out of the shooter lane :bullettrain_front: |
+| J19 | all | RESERVED | unused; reserved for chime box or other extras |
 
 ### Adjusts
 * The missing adjustment jacks of the pinball machine are replaced by pin headers on the PCB
@@ -145,9 +146,9 @@ The `mb` stands for _make-break_. The `info` byte is like a µC register that co
 | | - | - | PWR | STAT | TYPE3 | TYPE2 | TYPE1 | TYPE0 |
 * **Bits 7..6 - Res: Reserved Bits**
 * **Bit 4 - PWR: Powered**
-   * Set if the switch currently sources power from the bottom power line (yellow).
+   * Set if the switch currently sources power from the bottom power line (yellow)
 * **Bit 5 - STAT: Status**
-   * When this bit is set, the switch is closed for make/break switches and in its alternate state for make-break switches. When cleared, the switch is open (make/break) or in its default/inital state (make-break).
+   * When this bit is set, the switch is closed for make/break switches and in its alternate state for make-break switches. When cleared, the switch is open (make/break) or in its default/inital state (make-break)
 
 |TYPE3|TYPE2|TYPE1|TYPE0|Switch Type|
 |:---:|:---:|:---:|:---:|:---|
@@ -155,13 +156,13 @@ The `mb` stands for _make-break_. The `info` byte is like a µC register that co
 |0|0|0|1| Break switch |
 |0|0|1|0| Make switch |
 |0|0|1|1| Make-break switch |
-|0|1|0|0| An interfaced relay/coil |
+|0|1|0|0| Relay with output |
 |0|1|0|1| Emulated relay |
 |0|1|1|0| Trigger |
 * **Bits 4..0 - TYPE3, TYPE2, TYPE1, TYPE0: Switch type**
-   * The first four types are used for switches, the latter three are not.
-   * The `info` byte acts as a header. It also appears in other data types (e. g. relays) and is used to discern between component types when going through the connections of a switch or relay (those are switch struct pointers that can be cast). It's a kind of pseudo object-oriented realization.
-   * Thus, types 4 and 5 are used for relays and type 6 is used for triggers (see below) that call/trigger a user-defined function when activated.  
+   * The first four types are used for switches, the latter three are not
+   * The **TYPE** part of the `info` byte acts as a header. It also appears in other data types (e. g. relays) and is used to discern between component types when going through the connections of a switch or relay (those are switch struct pointers that can be cast). It's a kind of pseudo object-oriented realization
+   * Types 4 and 5 are used for relays and type 6 is for triggers (see below) that call/trigger a user-defined function when activated
 
 The `info2` byte can be queried to know about the number of connections of a switch (maximum is nine):
 
@@ -170,7 +171,7 @@ The `info2` byte can be queried to know about the number of connections of a swi
 | | ALT3 | ALT2 | ALT1 | ALT0 | CON3 | CON2 | CON1 | CON0 |
 
 * **Bits 7..4 - ALT3, ALT2, ALT1, ALT0: #Alternate connections**
-   * The number of connections a make-break switch makes in its alternate state. Not used for make or break switches.
+   * The number of connections a make-break switch makes in its alternate state. Not used for make or break switches
 * **Bits 3..0 - CON3, CON2, CON1, CON0: #Connections**
    * The number of connections the switch has with other components. For make-break switches, this is the number of connections in the default/inital state
 
@@ -189,7 +190,7 @@ Let's take a look at relays next. The following is the description of the "Z" re
 <p align="center">
 <img src="https://github.com/awarsewa/aztec/blob/main/docs/images/z_relay.png">
 </p>
-As you can see, in a fully functional version of Aztec, the "Z" relay is activated when you hit the "Z" target. It features six switches (A..F). The upper two (E and F) are make-break (M & B), switch C is a break switch (Normally Closed, N. C.) and the others are make switches (Normally Open, N. O.). On the right hand side next to the switches, the colors of the wires soldered to the switch terminals are listed. In the next column, the location of the switch on the schematic diagram is indicated (like in a hiking map). Finally, a short description of the switch's connections and/or functions is given, respectively. 
+In a fully functional version of Aztec, the "Z" relay is activated when you hit the "Z" target. It features six switches (A..F). The upper two (E and F) are make-break (M & B) switches, switch C is a break switch (Normally Closed, N. C.) and the others are make switches (Normally Open, N. O.). On the right hand side next to the switches, the colors of the wires soldered to the switch terminals are listed. In the next column, the location of the switch on the schematic diagram is indicated (like in a hiking map). Finally, a short description of the switch's connections and/or functions is given, respectively. 
 
 In our case the target is still there, but the relay is gone. This is the data type I came up with to emulate the relay behavior. It closely resembles that of the switches:
 ```C
@@ -200,8 +201,41 @@ typedef struct {
     struct mb* switches[6];
 } relay;
 ```
-The `info` byte is exactly the same as above. The bits **PWR** and **STAT** yield the same information for relays most of the time. However, on game over or tilt, a relay's connection to the upper power line (see schematic diagram) is interrupted, such that when **PWR** is set, this only means that the relay is connected to the lower (yellow) power line. 
+The `info` byte/register also appears in the switch data type. For relays it contains slightly different information:
 
+| Bit | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| | NSW2 | NSW1 | NSW0 | STAT | TYPE3 | TYPE2 | TYPE1 | TYPE0 |
+* **Bits 7..5 - NSW2, NSW1, NSW0: #Switches**
+   * Number of switches on the relay bank (max. 6) or rather in the `switches` array.
+* **Bit 4 - STAT: Relay status**
+   * Set when the realy is switched on
+* **Bits 3..0 - TYPE3, TYPE2, TYPE1, TYPE0: Switch type**
+   * See the switch data type. This is used as header.
+
+`info2` also conveys different information than in case of switches:
+
+| Bit | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| | PIN3 | PIN2 | PIN1 | PIN0 | REG3 | REG2 | REG1 | REG0 |
+* **Bits 7..4 - PIN3, PIN2, PIN1, PIN0: #Output pin**
+   * The number of the output pin to set in the shift register given by **REG3..0** (i. e. the output that will be set to high when the relay is on)
+* **Bits 3..0 - REG3, REG2, REG1, REG0: #Shift register**
+   * Number of the shift register that needs to be written to, to set the output associated with this relay to high
+
+A relay's `holdCount` is also slightly differnt:
+
+| Bit | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| | OOGO | OOTL | CNT5 | CNT4 | CNT3 | CNT2 | CNT1 | CNT1 |
+* **Bit 7 - OOGO: Off on Game Over**
+   * When the game over relay is activated and this bit is set, the relay is automatically switched off.
+* **Bit 6 - OOTL: #Off on Tilt**
+   * On tilt and when this bit is set, the relay is automatically switched off.
+* **Bits 5..0: CNT5, CNT4, CNT3, CNT2, CNT1, CNT0: Hold Count**
+   * Same as `holdCount` for switches above
+
+Since, according to the instruction manual, a relay has max. six relays on one bank, the `switches` array is limited to six switches. It can contain pointers to any type of switch, including triggers. This is the definition of the "Z"-relay from [:memo: src/Atzec_relays.c](https://github.com/awarsewa/aztec/blob/main/src/AZTEC_relays.c):
 ```C
 struct mb2 sw_targetZ = { SWITCH_TYPE_MAKE | SWITCH_STATE_OPEN | SWITCH_POWERED, 2, 1, 
                         { toSwitchPtr(&relay_Z), toSwitchPtr(&relay_1000Pt) } };
@@ -232,8 +266,7 @@ relay relay_Z = {
     }
 };
 ```
-
-
+The "Z" relay is an emulated relay, but it needs to control a number of lites on the playfield. Thus, it is a relay of type 4 - a relay with an output. In [:memo: include/relay.h](https://github.com/awarsewa/aztec/blob/main/include/relay.h), a few makros (e. g. RELAY_TYPE_REAL_COIL = 4) are defined to enhance readability. The output that will be set on activation of the relay is PIN5 on J16 (see the [Output Section](https://github.com/awarsewa/aztec/wiki/Brain#Output-Section)). It controls some of the playfield lites. The "Z"-relay is off on game over or tilt and its initial hold count is zero. It has six switches, which are defined directly above the relay definition. Note that the functionality of the E-switch is taken over by an actual relay, which is controlled by the output on J16. However, the functionality of the F-switch had to be realized by two separate switches, such that the emulated "Z"-relay still comes with six switches. Also note that `relay_dummy` is used as a placeholder whenever the switch connects to something in the schematic that has not yet been implemented but may well be implemented in the future (like the number match unit).
 
 ### Event Processing
 
