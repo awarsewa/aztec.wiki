@@ -10,6 +10,7 @@ The missing control logic of the pinball machine was replaced by a microcontroll
 
 ### Surgical Instruments
 If you want to recreate the PCB for your own project and flash the software you'll need the following tools:
+
 🍫 Soldering iron
 
 🍫 AVR programmer (e. g. the [USBtinyISP](https://learn.adafruit.com/usbtinyisp) from adafruit industries)
