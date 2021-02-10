@@ -281,6 +281,7 @@ While the original player unit and credit unit are still whole and working, all 
    <img src="https://github.com/awarsewa/aztec/blob/main/docs/images/ball_count_unit.png">
 </p>
 The bonus unit controls the "ball in play" lites and is also responsible for ending the game after the last player lost her /his last ball. For emulating its functionality, the ball count unit's step up and reset coils are replaced with virtual copies whose only job is calling a routing on activation using triggers. Their definiotions are found in [:memo: ball_count_unit.c](https://github.com/awarsewa/aztec/blob/main/src/ball_count_unit.c). Here's the step up relay and its trigger:
+
 ```C
 trigger ballCountUnitStepUpTrigger = { SWITCH_TYPE_TRIGGER | TRIGGER_STATE_OFF, &ballCountUnitStepUpTriggerFunc };
 struct mb1 sw_relayBallCountUnitStepUpA = { SWITCH_TYPE_MAKE | SWITCH_STATE_OPEN | SWITCH_POWERED, 
