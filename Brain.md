@@ -304,7 +304,7 @@ The same is done for the *ball count unit reset relay*. In the *step up* and *re
 * Player unit
 * Credit unit
 
-While the latter two are still intact, their former connections to switches in the cabinet now need to interface with virtual switches, so a software version of the units was also required. The *number match unit* 
+While the latter two are still intact, their former connections to switches in the cabinet now need to interface with virtual switches, so a software version of the units was also required. The *number match unit* is also missing and still needs to be replaced by a virtual one. I'll get to that when I'm in the mood. It's not indespensable for an enjoyable Aztec experience, however.
 
 ### Score Motor
 
