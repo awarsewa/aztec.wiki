@@ -288,7 +288,7 @@ In `processEvent()`, it is determined, which of the virtual switches needs to be
 In case a swich that sources power is opened or closed, its connections to other components are traced and connected components are also powered on or off. This is done by calling either `switchTraceOn()` or `switchTraceOff()` and can result in mutiple recursive calls, until the event is fully processed. This way, the original logic can be emulated by simply defining the connections between switches and relays. In a few cases, an original switch had to be realized by two virtual ones since the tracing happens only one-way and is not physically (or electrically) correct.
 
 ### Units
-While the original player unit and credit unit are still whole and working, all of the other units are gone. A unit is basically a rotating disc with so called *wipers* that connect to different terminals. The disc rotation can be controlled by relays. One of the less complex ones is the ball count unit shown below, which keeps track of the number of balls played. Its description from the [:memo: Atzec instruction manual](https://www.ipdb.org/files/119/Williams_1976_Aztec_Instruction_Manual.pdf) is shown below:
+While the original player unit and credit unit are still whole and working, all of the other units are gone. A unit is basically a rotating disk with so called *wipers* that connect to different terminals. The disk rotation can be controlled by relays. One of the less complex ones is the ball count unit shown below, which keeps track of the number of balls played. Its description from the [:memo: Atzec instruction manual](https://www.ipdb.org/files/119/Williams_1976_Aztec_Instruction_Manual.pdf) is shown below:
 
 <p align="center">
    <img src="https://github.com/awarsewa/aztec/blob/main/docs/images/ball_count_unit.png">
@@ -310,7 +310,7 @@ relay1 relay_ballCountUnitStepUp = {
     }
 };
 ```
-The same is done for the *ball count unit reset relay*. In the *step up* and *reset* funcitons, the lites are controlled and the game over relay is activated when due. A global (within the scope of [:memo: ball_count_unit.c](https://github.com/awarsewa/aztec/blob/main/src/ball_count_unit.c)) counter variable is used for keeping track of the disc position. The other units are emulated accordingly. The following units were also partially or fully replaced by software:
+The same is done for the *ball count unit reset relay*. In the *step up* and *reset* funcitons, the lites are controlled and the game over relay is activated when due. A global (within the scope of [:memo: ball_count_unit.c](https://github.com/awarsewa/aztec/blob/main/src/ball_count_unit.c)) counter variable is used for keeping track of the disk position. The other units are emulated accordingly. The following units were also partially or fully replaced by software:
 * Coin unit
 * Bonus unit
 * Player unit
@@ -339,7 +339,7 @@ ISR(TIMER1_COMPA_vect)
 }
 ```
 
-This timer simply sets the global `motorFlag`. In the main loop (see [:memo: src/main.c](https://github.com/awarsewa/aztec/blob/main/src/main.c)), the flag is continously polled and when set, is cleared after a call to `scoreMotorTurn()`. The latter routing is again defined in [:memo: src/score_motor.c](https://github.com/awarsewa/aztec/blob/main/src/score_motor.c) and advances the `scoreMotorDiskPosition` by one after switching on/off the relay associated with the cam at the current disc position. The motor itself is defined as a struct containig relays associated with the cams in [:memo: include/score_motor.h](https://github.com/awarsewa/aztec/blob/main/include/score_motor.h):
+This timer simply sets the global `motorFlag`. In the main loop (see [:memo: src/main.c](https://github.com/awarsewa/aztec/blob/main/src/main.c)), the flag is continously polled and when set, is cleared after a call to `scoreMotorTurn()`. The latter routing is again defined in [:memo: src/score_motor.c](https://github.com/awarsewa/aztec/blob/main/src/score_motor.c) and advances a static variable called `motorDiskPos` by one after switching on/off the relay associated with the cam at the current disk position. The motor itself is defined as a struct containig relays associated with the cams in [:memo: include/score_motor.h](https://github.com/awarsewa/aztec/blob/main/include/score_motor.h):
 
 ```C
 struct motor {
