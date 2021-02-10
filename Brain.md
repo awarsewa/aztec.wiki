@@ -273,9 +273,14 @@ The entry point for event processing is `main()`, where the three input sources 
 
 In `processEvent()`, it is determined, which of the virtual switches needs to be closed or opened according to the event code. A call to `switchOn()` or `switchOff()` with a pointer to the identified switch follows. These functions are defined in [:memo: src/relay.c](https://github.com/awarsewa/aztec/blob/main/src/relay.c) and are the core of the emulation. First, the `info` byte is read from the switch pointer to determine the component type. Then, the state of the switch or relay is changed (i. e. it is powered on or off). When relays with associated output pin are activated, the output is set to high by writing to the relay's shift register. 
 
-In case a swich that sources power is opened or closed, its connections to other components are traced and connected components are also powered on or off. This is done by calling either `switchTraceOn()` or `switchTraceOff()` and can result in mutiple recursive calls, until the event is fully processed. This way, the original logic can be emulated by simply defining the connections between switches and relays. A few special cases couldn't be handled like that, but those are not numerous.
+In case a swich that sources power is opened or closed, its connections to other components are traced and connected components are also powered on or off. This is done by calling either `switchTraceOn()` or `switchTraceOff()` and can result in mutiple recursive calls, until the event is fully processed. This way, the original logic can be emulated by simply defining the connections between switches and relays. In a few cases, an original switch had to be realized by two virtual ones since the tracing happens only one-way and is not physically (or electrically) correct.
 
 ### Units
+While the original player unit is still whole and working, most of the other units are gone. A unit is basically a rotating disc with so called *wipers* that connect to different terminals. The disc rotation can be controlled by relays. One of the less complex ones is the ball count unit shown below, which keeps track of the number of balls played. Its description from the [:memo: Atzec instruction manual](https://www.ipdb.org/files/119/Williams_1976_Aztec_Instruction_Manual.pdf) is shown below:
+<p align="center">
+   <img src="https://github.com/awarsewa/aztec/blob/main/docs/images/ball_count_unit.png">
+</p>
+
 
 ### Score Motor
 
