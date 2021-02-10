@@ -14,6 +14,7 @@ If you want to recreate the PCB for your own project and flash the software you'
 * AVR programmer (e. g. the [USBtinyISP](https://learn.adafruit.com/usbtinyisp) from adafruit industries)
 * [Atmel ICE](https://www.microchip.com/DevelopmentTools/ProductDetails/ATATMEL-ICE) (optional, but really *really* handy if you can afford it)
 * Your favorite IDE (e. g. Eclipse) and an installation of avr-gcc (you'll have to figure this out yourself)
+* Power supply (5 V)
 
 ## Anatomy
 Here's a KiCAD rendering of the PCB with functional segments framed in different colors:
