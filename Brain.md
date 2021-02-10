@@ -277,9 +277,11 @@ In case a swich that sources power is opened or closed, its connections to other
 
 ### Units
 While the original player unit and credit unit are still whole and working, all of the other units are gone. A unit is basically a rotating disc with so called *wipers* that connect to different terminals. The disc rotation can be controlled by relays. One of the less complex ones is the ball count unit shown below, which keeps track of the number of balls played. Its description from the [:memo: Atzec instruction manual](https://www.ipdb.org/files/119/Williams_1976_Aztec_Instruction_Manual.pdf) is shown below:
+
 <p align="center">
    <img src="https://github.com/awarsewa/aztec/blob/main/docs/images/ball_count_unit.png">
 </p>
+
 The bonus unit controls the "ball in play" lites and is also responsible for ending the game after the last player lost her /his last ball. For emulating its functionality, the ball count unit's step up and reset coils are replaced with virtual copies whose only job is calling a routing on activation using triggers. Here's the step up relay and its trigger (see [:memo: ball_count_unit.c](https://github.com/awarsewa/aztec/blob/main/src/ball_count_unit.c)):
 
 ```C
