@@ -10,11 +10,15 @@ The missing control logic of the pinball machine was replaced by a microcontroll
 
 ### Surgical Instruments
 If you want to recreate the PCB for your own project and flash the software you'll need the following tools:
-* Soldering iron
-* AVR programmer (e. g. the [USBtinyISP](https://learn.adafruit.com/usbtinyisp) from adafruit industries)
-* [Atmel ICE](https://www.microchip.com/DevelopmentTools/ProductDetails/ATATMEL-ICE) (optional, but really *really* handy if you can afford it)
-* Your favorite IDE (e. g. Eclipse) and an installation of avr-gcc (you'll have to figure this out yourself)
-* Power supply (5 V)
+🍫 Soldering iron
+
+🍫 AVR programmer (e. g. the [USBtinyISP](https://learn.adafruit.com/usbtinyisp) from adafruit industries)
+
+🍫 [Atmel ICE](https://www.microchip.com/DevelopmentTools/ProductDetails/ATATMEL-ICE) (optional, but really *really* handy if you can afford it)
+
+🍫 Your favorite IDE (e. g. Eclipse) and an installation of avr-gcc (you'll have to figure this out yourself)
+
+🍫 Power supply (5 V)
 
 ## Anatomy
 Here's a KiCAD rendering of the PCB with functional segments framed in different colors:
@@ -315,5 +319,11 @@ The same is done for the *ball count unit reset relay*. In the *step up* and *re
 While the latter two are still intact, their former connections to switches in the cabinet now need to interface with virtual switches, so a software version of the units was also required. The *number match unit* is also missing and still needs to be replaced by a virtual one. I'll get to that when I'm in the mood. It's not indespensable for an enjoyable Aztec experience, however.
 
 ### Score Motor
+The score motor is responsible for the pinball machine's timing. It executes sequences like the reset cycle, adding credits or accounting bonus. Here's an excerpt of the score motor's description from the [:memo: Aztec schematic diagram](https://www.ipdb.org/files/119/Williams_1976_Aztec_Schematic_Diagram_continuous.pdf):
+<p align="center">
+  <img src="https://github.com/awarsewa/aztec/blob/main/docs/images/score_motor.png">
+</p>
+
+Aztec's score motor has five regular *cams* and two *impulse cams*. The former open or close switches once per half cycle and the latter five times per half cycle (this is used for giving you 5x1000 pts. for example). Since the score motor is all about timing, it is realized as a timer on the AVR in [:memo: src/score_motor.c](https://github.com/awarsewa/aztec/blob/main/src/score_motor.c):
 
 ### Adjustment Jacks
