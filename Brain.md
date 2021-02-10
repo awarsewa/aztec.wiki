@@ -296,7 +296,7 @@ relay1 relay_ballCountUnitStepUp = {
     }
 };
 ```
-The same is done for the ball count unit reset relay. In the step up and reset funcitons, the lites are controlled and the game over relay is activated when due. A global (within the scope of [:memo: ball_count_unit.c](https://github.com/awarsewa/aztec/blob/main/src/ball_count_unit.c) counter variable is used for keeping track of the disc position. The other units are emulated accordingly. The following units were also partially or fully replaced by software:
+The same is done for the ball count unit reset relay. In the step up and reset funcitons, the lites are controlled and the game over relay is activated when due. A global (within the scope of [:memo: ball_count_unit.c](https://github.com/awarsewa/aztec/blob/main/src/ball_count_unit.c)) counter variable is used for keeping track of the disc position. The other units are emulated accordingly. The following units were also partially or fully replaced by software:
 * Coin unit
 * Bonus unit
 * Player unit
