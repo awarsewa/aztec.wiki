@@ -28,9 +28,9 @@ Here's a KiCAD rendering of the PCB with functional segments framed in different
 * The board runs on +5V, is secured by a 500 mA fuse, has a standard 10-pin ISP header and some status LEDs
 * An optocoupler can be used for zero-crossing detection of the 24 VAC power line (it isn't yet)
 ### Input Section
-* Debounce filters are connected to all 40 inputs
 * Input signals (TTL) are converted from binary to hex using encoders
 * 16 inputs are converted into one 4-bit number each using OR gates
+* Signals to the microcontrollers are debounced using analog filters
 * Push buttons can be used to add credits for playing (not implemented yet)
 * Current input mapping (see also [:memo: include/conf_aztec.h](https://github.com/awarsewa/aztec/blob/main/include/conf_aztec.h)):
 
