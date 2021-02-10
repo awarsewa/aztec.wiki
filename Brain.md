@@ -276,11 +276,31 @@ In `processEvent()`, it is determined, which of the virtual switches needs to be
 In case a swich that sources power is opened or closed, its connections to other components are traced and connected components are also powered on or off. This is done by calling either `switchTraceOn()` or `switchTraceOff()` and can result in mutiple recursive calls, until the event is fully processed. This way, the original logic can be emulated by simply defining the connections between switches and relays. In a few cases, an original switch had to be realized by two virtual ones since the tracing happens only one-way and is not physically (or electrically) correct.
 
 ### Units
-While the original player unit is still whole and working, most of the other units are gone. A unit is basically a rotating disc with so called *wipers* that connect to different terminals. The disc rotation can be controlled by relays. One of the less complex ones is the ball count unit shown below, which keeps track of the number of balls played. Its description from the [:memo: Atzec instruction manual](https://www.ipdb.org/files/119/Williams_1976_Aztec_Instruction_Manual.pdf) is shown below:
+While the original player unit and credit unit are still whole and working, all of the other units are gone. A unit is basically a rotating disc with so called *wipers* that connect to different terminals. The disc rotation can be controlled by relays. One of the less complex ones is the ball count unit shown below, which keeps track of the number of balls played. Its description from the [:memo: Atzec instruction manual](https://www.ipdb.org/files/119/Williams_1976_Aztec_Instruction_Manual.pdf) is shown below:
 <p align="center">
    <img src="https://github.com/awarsewa/aztec/blob/main/docs/images/ball_count_unit.png">
 </p>
+The bonus unit controls the "ball in play" lites and is also responsible for ending the game after the last player lost her /his last ball. For emulating its functionality, the ball count unit's step up and reset coils are replaced with virtual copies whose only job is calling a routing on activation using triggers. Their definiotions are found in [:memo: ball_count_unit.c](https://github.com/awarsewa/aztec/blob/main/src/ball_count_unit.c). Here's the step up relay and its trigger:
+```C
+trigger ballCountUnitStepUpTrigger = { SWITCH_TYPE_TRIGGER | TRIGGER_STATE_OFF, &ballCountUnitStepUpTriggerFunc };
+struct mb1 sw_relayBallCountUnitStepUpA = { SWITCH_TYPE_MAKE | SWITCH_STATE_OPEN | SWITCH_POWERED, 
+                                          { toSwitchPtr(&ballCountUnitStepUpTrigger) } };
 
+relay1 relay_ballCountUnitStepUp = {
+    RELAY_TYPE_SIMULATED | RELAY_STATE_OFF | (1 << RELAY_INDEX_SWITCHES),
+    (0 << RELAY_INDEX_REGISTER) | (0 << RELAY_INDEX_PIN),
+    0,
+    {
+        toSwitchPtr(&sw_relayBallCountUnitStepUpA)
+    }
+};
+```
+The same is done for the ball count unit reset relay. In the step up and reset funcitons, the lites are controlled and the game over relay is activated when due. A global (within the scope of [:memo: ball_count_unit.c](https://github.com/awarsewa/aztec/blob/main/src/ball_count_unit.c) counter variable is used for keeping track of the disc position. The other units are emulated accordingly. The following units were also partially or fully replaced by software:
+* Coin unit
+* Bonus unit
+* Player unit
+* Credit unit
+While the latter two are still intact, their former connections to switches in the cabinet now need to interface with virtual swichtes, so a software version of the units was also required.
 
 ### Score Motor
 
