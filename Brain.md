@@ -8,11 +8,12 @@ The missing control logic of the pinball machine was replaced by a microcontroll
 
 [🍫 AZTEC instruction manual (links to ipdb.org)](https://www.ipdb.org/files/119/Williams_1976_Aztec_Instruction_Manual.pdf)
 
-### Surgical instruments
+### Surgical Instruments
 If you want to recreate the PCB for your own project and flash the software you'll need the following tools:
 * Soldering iron
 * AVR programmer (e. g. the [USBtinyISP](https://learn.adafruit.com/usbtinyisp) from adafruit industries)
 * [Atmel ICE](https://www.microchip.com/DevelopmentTools/ProductDetails/ATATMEL-ICE) (optional, but really *really* handy if you can afford it)
+* Your favorite IDE (e. g. Eclipse) and an installation of avr-gcc (you'll have to figure this out yourself)
 
 ## Anatomy
 Here's a KiCAD rendering of the PCB with functional segments framed in different colors:
