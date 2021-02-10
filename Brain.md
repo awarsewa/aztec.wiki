@@ -30,7 +30,7 @@ Here's a KiCAD rendering of the PCB with functional segments framed in different
 ### Input Section
 * Input signals (TTL) are converted from binary to hex using encoders
 * 16 inputs are converted into one 4-bit number each using OR gates
-* Signals to the microcontrollers are debounced using analog filters
+* Input pins of the µC are debounced using analog filters
 * Push buttons can be used to add credits for playing (not implemented yet)
 * Current input mapping (see also [:memo: include/conf_aztec.h](https://github.com/awarsewa/aztec/blob/main/include/conf_aztec.h)):
 
