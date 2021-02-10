@@ -354,7 +354,7 @@ struct motor {
 };
 ```
 
-The `motor` relay activates a trigger when switched on (see [:memo: src/score_motor.c] (https://github.com/awarsewa/aztec/blob/main/src/score_motor.c)):
+The `motor` relay activates a trigger when switched on (see [:memo: src/score_motor.c](https://github.com/awarsewa/aztec/blob/main/src/score_motor.c)):
 
 ```C
 trigger scoreMotorTrigger = { SWITCH_TYPE_TRIGGER | TRIGGER_STATE_OFF, &scoreMotorTriggerFunc };
