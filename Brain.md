@@ -324,6 +324,57 @@ The score motor is responsible for the pinball machine's timing. It executes seq
   <img src="https://github.com/awarsewa/aztec/blob/main/docs/images/score_motor.png">
 </p>
 
-Aztec's score motor has five regular *cams* and two *impulse cams*. The former open or close switches once per half cycle and the latter five times per half cycle (this is used for giving you 5x1000 pts. for example). Since the score motor is all about timing, it is realized as a timer on the AVR in [:memo: src/score_motor.c](https://github.com/awarsewa/aztec/blob/main/src/score_motor.c):
+Aztec's score motor has five regular *cams* (two are shown above) and two *impulse cams*. The former open or close switches once per half cycle and the latter five times per half cycle (this is used for giving you 5x1000 pts. for example). Since the score motor is all about timing, it is realized as a timer on the AVR in [:memo: src/score_motor.c](https://github.com/awarsewa/aztec/blob/main/src/score_motor.c):
+
+```C
+ISR(TIMER1_COMPA_vect)
+{
+    ATOMIC_BLOCK(ATOMIC_FORCEON){
+        if(motorFlag)
+            return;
+        
+        motorFlag = 1;
+        TIFR1 |= (1 << OCF1A);
+    }
+}
+```
+This timer simply sets the global `motorFlag`. In the main loop (see [:memo: src/main.c](https://github.com/awarsewa/aztec/blob/main/src/main.c)), the flag is continously polled and when set, is cleared after a call to `scoreMotorTurn()`. The latter routing is again defined in [:memo: src/score_motor.c](https://github.com/awarsewa/aztec/blob/main/src/score_motor.c) and advances the `scoreMotorDiskPosition` by one after switching on/off the relay associated with the cam at the current disc position. The motor itself is defined as a struct containig relays associated with the cams in [:memo: include/score_motor.h](https://github.com/awarsewa/aztec/blob/main/include/score_motor.h):
+
+```C
+struct motor {
+    relay1 motor;
+    relay4 CAM_index;
+    relay5 CAM_1;
+    relay4 CAM_2;
+    relay4 CAM_3;
+    relay5 CAM_4;
+    relay2 CAM_5;
+    relay3 impulse;
+};
+```
+The `motor` relay activates a trigger when switched on (see [:memo: src/score_motor.c] (https://github.com/awarsewa/aztec/blob/main/src/score_motor.c)):
+
+```C
+trigger scoreMotorTrigger = { SWITCH_TYPE_TRIGGER | TRIGGER_STATE_OFF, &scoreMotorTriggerFunc };
+
+void scoreMotorTriggerFunc(uint8_t state){
+    if(state == TRIGGER_STATE_ON){
+        scoreMotorStart();
+    } else {
+        scoreMotorStop();
+    }
+}
+```
+
+The functions `scoreMotorStart()` and `scoreMotorStop()` are actually macros defined in [:memo: include/score_motor.h](https://github.com/awarsewa/aztec/blob/main/include/score_motor.h):
+
+```C
+#define MOTOR_STEP_TIME 	520
+
+#define scoreMotorStart()       TCCR1B = (1 << WGM12) | (1 << CS12) | (1 << CS10)
+#define scoreMotorStop()        TCCR1B = 0; TCNT1 = 0
+```
+Not that you can adjust the motor speed by modifying `MOTOR_STEP_TIME`. This affects the timer settings in `init_hardware()` in [:memo: main.c](https://github.com/awarsewa/aztec/blob/main/src/main.c). Motor cam associated relays and their switches are defined in [:memo: src/score_motor.c](https://github.com/awarsewa/aztec/blob/main/src/score_motor.c). For debugging it is advisable to increase motor step time, so that you can keep up with what`s happening. That's all I have to say about the score motor for now.
 
 ### Adjustment Jacks
+Missing adjustment jacks are replaced by pin headers on the PCB as already mentioned above. Since I can easily change the machine settings in software, I was too lazy to actually implement reading out the pin headers on startup so far. I'll post an update here, as soon as I get to that.
