@@ -304,7 +304,7 @@ The same is done for the ball count unit reset relay. In the step up and reset f
 * Player unit
 * Credit unit
 
-While the latter two are still intact, their former connections to switches in the cabinet now need to interface with virtual swichtes, so a software version of the units was also required.
+While the latter two are still intact, their former connections to switches in the cabinet now need to interface with virtual switches, so a software version of the units was also required.
 
 ### Score Motor
 
