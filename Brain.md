@@ -282,7 +282,7 @@ While the original player unit and credit unit are still whole and working, all 
    <img src="https://github.com/awarsewa/aztec/blob/main/docs/images/ball_count_unit.png">
 </p>
 
-The bonus unit controls the "ball in play" lites and is also responsible for ending the game after the last player lost her/his last ball. For emulating its functionality, the ball count unit's step up and reset coils are replaced with virtual copies whose only job is calling a routine on activation with the help of triggers. Here's the step up relay and its trigger (see [:memo: ball_count_unit.c](https://github.com/awarsewa/aztec/blob/main/src/ball_count_unit.c)):
+The bonus unit controls the *ball in play* lites and is also responsible for ending the game after the last player lost her/his last ball. For emulating its functionality, the ball count unit's *step up* and *reset* coils are replaced with virtual copies whose only job is calling a routine on activation with the help of triggers. Here's the *step up relay* and its trigger (see [:memo: ball_count_unit.c](https://github.com/awarsewa/aztec/blob/main/src/ball_count_unit.c)):
 
 ```C
 trigger ballCountUnitStepUpTrigger = { SWITCH_TYPE_TRIGGER | TRIGGER_STATE_OFF, &ballCountUnitStepUpTriggerFunc };
@@ -298,13 +298,13 @@ relay1 relay_ballCountUnitStepUp = {
     }
 };
 ```
-The same is done for the ball count unit reset relay. In the step up and reset funcitons, the lites are controlled and the game over relay is activated when due. A global (within the scope of [:memo: ball_count_unit.c](https://github.com/awarsewa/aztec/blob/main/src/ball_count_unit.c)) counter variable is used for keeping track of the disc position. The other units are emulated accordingly. The following units were also partially or fully replaced by software:
+The same is done for the *ball count unit reset relay*. In the *step up* and *reset* funcitons, the lites are controlled and the game over relay is activated when due. A global (within the scope of [:memo: ball_count_unit.c](https://github.com/awarsewa/aztec/blob/main/src/ball_count_unit.c)) counter variable is used for keeping track of the disc position. The other units are emulated accordingly. The following units were also partially or fully replaced by software:
 * Coin unit
 * Bonus unit
 * Player unit
 * Credit unit
 
-While the latter two are still intact, their former connections to switches in the cabinet now need to interface with virtual switches, so a software version of the units was also required.
+While the latter two are still intact, their former connections to switches in the cabinet now need to interface with virtual switches, so a software version of the units was also required. The *number match unit* 
 
 ### Score Motor
 
