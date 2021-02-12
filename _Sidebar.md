@@ -7,4 +7,4 @@
 
 :corn: Heart
 
-:corn: Musculature
+[:corn: Musculature](https://github.com/awarsewa/aztec/wiki/Musculature)
