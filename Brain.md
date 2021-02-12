@@ -58,7 +58,7 @@ Here's a KiCAD rendering of the PCB with functional segments framed in different
 | | 7 | CENTER TARGET | 0x06 | |
 | | 8 | CENTER JET BUMPER | 0x07 | |
 | J6 | 1 | OUTHOLE SWITCH | 0x80 | you just lost the ball :angry: |
-| | 2 | TILT SWITCH FIELD | 0x90 | chill man, chill :cursing_face: |
+| | 2 | TILT SWITCH FIELD | 0x90 | chill my friend, chill :cursing_face: |
 | | 3 | R. BOT. ROLL OVER (INSIDE) | 0xA0 | ball is on the lane to right flipper |
 | | 4 | R. BOT. ROLL OVER (OUTSIDE) | 0xB0 | it has gone out on the right :weary: |
 | | 5 | C_TARGET | 0xC0 | |
