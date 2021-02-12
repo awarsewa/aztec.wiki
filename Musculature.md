@@ -11,7 +11,7 @@ There's not much to see. Just a relay controlled by an optocoupler and a transis
    <img src="https://github.com/awarsewa/aztec/blob/main/docs/images/relay_sch.png" width=600>
 </p>
 
-The DC-supply for the control circuit and the AC input need to be connected to the **INPUT** terminal.
+The DC supply for the control circuit and the AC input need to be connected to the **INPUT** terminal.
 At the output terminals, you can connect either a 24 VAC coil or some 6 VAC lites. The output that is active when the relay is off (**AC_OUT_OFF**) is only used when controlling lites. When controlling a coil, the other power line needs to be connected to **AC_N1** so that the varistor can provide protection against overvoltage. The **AC_N2**-terminal can be used for daisy chaining.
 
 ### Connections
