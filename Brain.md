@@ -81,7 +81,7 @@ Here's a KiCAD rendering of the PCB with functional segments framed in different
 
 | Terminal | Pin | Signal Name | This is what happens |
 |:----:|:----:|:----|:----|
-| J14 | 1 | NO. 1 2 3 RESET | resets player score |
+| J14 | 1 | NO. 1, 2, 3 RESET | resets player score |
 | | 2 | RELAY 100 PTS. | gives you 100 pts. |
 | | 3 | RELAY 1000 PTS. | this one 1000 pts. |
 | | 4 | RELAY 10000 PTS. | and this one 10000 :open_mouth: |
@@ -119,7 +119,7 @@ Here's a KiCAD rendering of the PCB with functional segments framed in different
 | | 4 | NUMBER MATCH 3 | ... |
 | | 5 | NUMBER MATCH 4 |  |
 | | 6 | NUMBER MATCH 5  | |
-| | 7 | KNOCKER | makes a nice annoying sound :loud_sound: (not implemented) |
+| | 7 | KNOCKER | ba-dum sound :loud_sound: on highscore |
 | | 8 | SHOOTER COIL | propels the ball out of the shooter lane :bullettrain_front: |
 | J19 | all | RESERVED | unused; reserved for chime box or other extras |
 
