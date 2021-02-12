@@ -99,7 +99,7 @@ Here's a KiCAD rendering of the PCB with functional segments framed in different
 | | 8 | GAME OVER | last ball just went out of your reach, you lose :sob: |
 | J16 | 1 | SETUP RELAY | you got a lot of bonus and are close to getting extraball |
 | | 2 | CHANGE RELAY | stuff on the playfield changes |
-| | 3 | EXTRA BALL RELAY | you got an extrabell :innocent: |
+| | 3 | EXTRA BALL RELAY | you got an extraball :innocent: |
 | | 4 | A_RELAY | the more letters of aztec you lite |
 | | 5 | Z_RELAY | the more points you score on the playfield |
 | | 6 | T_RELAY | for different stuff  |
