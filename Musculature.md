@@ -1,16 +1,20 @@
 ## Introduction
+For controlling the playfield and the backbox from the microcontroller, I'm using cheap small relays that are soldered to custom-made PCBs. They can control both lites and original Williams® relay coils or their replacements and don't take up much space. In the following, the PCB and its schematic diagram are presented, including the connection of the relays to the main PCB's output section (see [:corn: Brain](https://github.com/awarsewa/aztec/wiki/Brain)). I ordered 50 of these little boards with 37 of them currently installed in my Aztec machine. 
 
 ## Anatomy
-
+Here's a KiCAD rendering of the relay board:
 <p align="center">
    <img src="https://github.com/awarsewa/aztec/blob/main/docs/images/relay_pcb.png" width=400>
 </p>
-
-
+There's not much to see. Just a relay controlled by an optocoupler and a transistor and some protection devices. For details, see the following schematic:
 <p align="center">
    <img src="https://github.com/awarsewa/aztec/blob/main/docs/images/relay_sch.png" width=600>
 </p>
 
+The DC-supply for the control circuit and the AC input need to be connected to the **INPUT** terminal.
+At the output terminals, you can connect either a 24 VAC coil or some 6 VAC lites. The output that is active when the relay is off (**AC_OUT_OFF**) is only used when controlling lites. When controlling a coil, the other power line needs to be connected to **AC_N1** so that the varistor can provide protection against overvoltage. The **AC_N2**-terminal can be used for daisy chaining.
+
+### Connections
 Playfield relays:
 
 |#|Output|Name|
