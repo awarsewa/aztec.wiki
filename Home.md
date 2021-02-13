@@ -1,5 +1,6 @@
 ![](https://github.com/awarsewa/aztec/blob/main/docs/images/aztec_header.png)
 
+## Introduction
 This wiki is about replacing the missing insides of a 1976 Williams® Aztec pinball machine with a microcontroller and small and cheap, custom-built relay PCBs. Primarily, this is a documentation intended for myself, in case I want to modifiy or extend the functionality of the machine in the future. However, it is also intended for anyone seeking inspiration for a similar project. You're free to use everything available in this repository for your own purposes.
 
 ## The Machine
